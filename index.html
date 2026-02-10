@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptMaster — Nghệ thuật Viết Prompt cho Kian_Bot</title>
+    <meta name="description" content="Công cụ dạy viết prompt hiệu quả A-Z. Tạo prompt chuẩn để giao tiếp với AI Agent Kian_Bot.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           KIAN TRAN - GEIST UI / FENG SHUI EDITION
+           Earth/Fire Theme - #ea580c Primary
+           ============================================ */
+        :root {
+            --bg: #111111;
+            --fg: #ffffff;
+            --accent-1: #1a1a1a;
+            --accent-2: #2a2a2a;
+            --accent-3: #999999;
+            --accent-4: #666666;
+            --accent-5: #444444;
+            --accent-6: #333333;
+            --accent-7: #111111;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --secondary: #d97706;
+            --terracotta: #c2410c;
+            --success: #15803d;
+            --error: #b91c1c;
+            --warning: #b45309;
+            --border: #2a2a2a;
+            --card-bg: rgba(26, 26, 26, 0.8);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        ::selection {
+            background-color: #ea580c;
+            color: white;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---- LAYOUT ---- */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---- HEADER ---- */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(17, 17, 17, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-group img {
+            height: 28px;
+            width: auto;
+            filter: invert(1);
+        }
+
+        .logo-group span {
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--accent-3);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            text-align: center;
+            padding: 80px 0 48px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--accent-3);
+            margin-bottom: 24px;
+            background: var(--accent-1);
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--accent-3);
+            max-width: 560px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        /* ---- TABS ---- */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 48px;
+            background: var(--accent-1);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: var(--accent-3);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-family: var(--font);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--fg);
+            background: var(--accent-2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---- LEARN SECTION ---- */
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .framework-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .framework-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(234, 88, 12, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            background: rgba(234, 88, 12, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .framework-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .framework-card p {
+            font-size: 14px;
+            color: var(--accent-3);
+            line-height: 1.5;
+        }
+
+        .framework-card code {
+            display: inline-block;
+            background: var(--accent-2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--primary);
+            margin-top: 8px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+
+        /* ---- TIPS SECTION ---- */
+        .tips-list {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            background: var(--accent-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: border-color 0.2s;
+        }
+
+        .tip-item:hover {
+            border-color: var(--accent-5);
+        }
+
+        .tip-number {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: rgba(234, 88, 12, 0.15);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tip-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tip-item p {
+            font-size: 14px;
+            color: var(--accent-3);
+        }
+
+        /* ---- BUILDER SECTION ---- */
+        .builder {
+            background: var(--accent-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .builder h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .builder > p {
+            font-size: 14px;
+            color: var(--accent-3);
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group label .required {
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            color: var(--fg);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--accent-4);
+            margin-top: 4px;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font);
+            margin-top: 8px;
+        }
+
+        .btn-generate:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        /* ---- OUTPUT ---- */
+        .output-section {
+            display: none;
+            margin-bottom: 48px;
+        }
+
+        .output-section.visible {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .output-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .btn-copy {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--fg);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font);
+        }
+
+        .btn-copy:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-copy.copied {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .output-box {
+            background: var(--accent-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            color: #e0e0e0;
+        }
+
+        /* ---- EXAMPLES ---- */
+        .examples-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .example-card {
+            background: var(--accent-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .example-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .example-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .example-card p {
+            font-size: 13px;
+            color: var(--accent-3);
+            line-height: 1.5;
+        }
+
+        .example-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(234, 88, 12, 0.1);
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* ---- SECTION TITLES ---- */
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: var(--accent-3);
+            margin-bottom: 24px;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: var(--accent-4);
+        }
+
+        footer a {
+            color: var(--accent-4);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .form-row { grid-template-columns: 1fr; }
+            .builder { padding: 20px; }
+            .framework-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo-group">
+                <img src="logo.svg" alt="Kian Tran Logo">
+                <span>PromptMaster</span>
+            </div>
+            <div class="nav-links">
+                <a href="#learn">Học cơ bản</a>
+                <a href="#build">Tạo Prompt</a>
+                <a href="#examples">Ví dụ mẫu</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero container">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Công cụ dành cho Kian_Bot
+        </div>
+        <h1>Nghệ thuật viết <span class="gradient">Prompt</span><br>giao tiếp với AI</h1>
+        <p>Viết đúng prompt = AI hiểu đúng ý bạn. Công cụ này giúp bạn tạo ra prompt chuẩn A-Z, khai thác tối đa sức mạnh của Kian_Bot.</p>
+    </section>
+
+    <!-- TABS -->
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('learn')">📖 Học cơ bản</button>
+            <button class="tab-btn" onclick="switchTab('build')">⚡ Tạo Prompt</button>
+            <button class="tab-btn" onclick="switchTab('examples')">💡 Ví dụ mẫu</button>
+        </div>
+    </div>
+
+    <!-- TAB: HỌC CƠ BẢN -->
+    <div id="learn" class="tab-content active container">
+        <h2 class="section-title">Khung CO-STAR — 6 yếu tố tạo prompt hoàn hảo</h2>
+        <p class="section-desc">Mỗi prompt tốt đều chứa đủ 6 yếu tố này. Thiếu một yếu tố = AI đoán mò = kết quả tệ.</p>
+
+        <div class="framework-grid">
+            <div class="framework-card">
+                <div class="card-icon">🎯</div>
+                <h3>C — Context (Ngữ cảnh)</h3>
+                <p>Cung cấp bối cảnh cụ thể. AI cần biết bạn đang ở đâu, làm gì, vấn đề gì đang xảy ra.</p>
+                <code>Tôi đang làm landing page cho khóa học Framer...</code>
+            </div>
+            <div class="framework-card">
+                <div class="card-icon">🎭</div>
+                <h3>O — Objective (Mục tiêu)</h3>
+                <p>Nói rõ bạn muốn AI làm gì. Càng cụ thể càng tốt, tránh mập mờ.</p>
+                <code>Viết cho tôi 5 ý tưởng headline chuyển đổi cao...</code>
+            </div>
+            <div class="framework-card">
+                <div class="card-icon">📐</div>
+                <h3>S — Style (Phong cách)</h3>
+                <p>Chỉ định giọng văn, phong cách viết mong muốn (chuyên gia, thân thiện, hài hước...).</p>
+                <code>Viết theo phong cách thực chiến, trực tiếp...</code>
+            </div>
+            <div class="framework-card">
+                <div class="card-icon">🗣️</div>
+                <h3>T — Tone (Giọng điệu)</h3>
+                <p>Cảm xúc trong văn bản: tự tin, khẩn cấp, ấm áp, chuyên nghiệp...</p>
+                <code>Giọng điệu tự tin, truyền cảm hứng hành động...</code>
+            </div>
+            <div class="framework-card">
+                <div class="card-icon">👤</div>
+                <h3>A — Audience (Đối tượng)</h3>
+                <p>AI cần biết nội dung dành cho ai: marketer, founder, sinh viên, dev...</p>
+                <code>Dành cho nhà khởi nghiệp Việt Nam, 25-35 tuổi...</code>
+            </div>
+            <div class="framework-card">
+                <div class="card-icon">📋</div>
+                <h3>R — Response (Đầu ra)</h3>
+                <p>Chỉ định định dạng đầu ra: danh sách, bảng, đoạn văn, code, JSON...</p>
+                <code>Trả về dạng bảng Markdown, mỗi ý tưởng 1 hàng...</code>
+            </div>
+        </div>
+
+        <h2 class="section-title">10 Nguyên tắc Vàng khi viết prompt</h2>
+        <p class="section-desc">Những quy tắc này giúp bạn tránh 90% lỗi khi giao tiếp với AI.</p>
+
+        <div class="tips-list">
+            <div class="tip-item">
+                <div class="tip-number">1</div>
+                <div>
+                    <h4>Cụ thể, không mơ hồ</h4>
+                    <p>❌ "Viết bài marketing" → ✅ "Viết bài Facebook 300 từ về khóa học Framer, nhắm khởi nghiệp trẻ"</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">2</div>
+                <div>
+                    <h4>Giao vai trò (Role) cho AI</h4>
+                    <p>❌ "Tóm tắt bài này" → ✅ "Bạn là chuyên gia marketing 10 năm. Tóm tắt bài này theo góc nhìn chiến lược"</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">3</div>
+                <div>
+                    <h4>Cho ví dụ mẫu (Few-shot)</h4>
+                    <p>Đưa 1-2 ví dụ về kết quả bạn mong muốn → AI hiểu pattern ngay lập tức.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">4</div>
+                <div>
+                    <h4>Chia nhỏ task phức tạp</h4>
+                    <p>Thay vì "Làm hết campaign cho tôi" → Chia: Bước 1 research, Bước 2 viết content, Bước 3 lên lịch.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">5</div>
+                <div>
+                    <h4>Chỉ định format đầu ra</h4>
+                    <p>"Trả về dạng Markdown" / "Trả về JSON" / "Trả về bảng" → AI format chuẩn, dễ dùng.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">6</div>
+                <div>
+                    <h4>Dùng ràng buộc (Constraints)</h4>
+                    <p>"Tối đa 200 từ" / "Không dùng tiếng Anh" / "Chỉ dùng dữ liệu 2025-2026" → Giới hạn = chất lượng.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">7</div>
+                <div>
+                    <h4>Iterative: Chỉnh sửa liên tục</h4>
+                    <p>Prompt đầu tiên hiếm khi hoàn hảo. Đọc kết quả → phản hồi → chỉnh → lặp lại.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">8</div>
+                <div>
+                    <h4>Tránh prompt quá ngắn</h4>
+                    <p>Prompt 1 dòng = AI phải đoán 99%. Prompt 5-10 dòng chi tiết = AI hiểu 99%.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">9</div>
+                <div>
+                    <h4>Sử dụng "Chain of Thought"</h4>
+                    <p>"Hãy suy nghĩ từng bước trước khi trả lời" → AI reasoning tốt hơn, ít sai hơn.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">10</div>
+                <div>
+                    <h4>Luôn kiểm tra output</h4>
+                    <p>AI có thể sai. Human-in-the-loop: Bạn review → approve → mới dùng. Đặc biệt với data quan trọng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: TẠO PROMPT -->
+    <div id="build" class="tab-content container">
+        <div class="builder">
+            <h2>⚡ Trình tạo Prompt thông minh</h2>
+            <p>Điền thông tin bên dưới → Hệ thống sẽ lắp ráp thành 1 prompt chuẩn A-Z cho bạn.</p>
+
+            <div class="form-grid">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Vai trò AI <span class="required">*</span></label>
+                        <select id="role">
+                            <option value="">— Chọn vai trò —</option>
+                            <option value="Bạn là chuyên gia marketing digital với 10 năm kinh nghiệm">Chuyên gia Marketing</option>
+                            <option value="Bạn là copywriter chuyên viết content chuyển đổi cao">Copywriter chuyên nghiệp</option>
+                            <option value="Bạn là nhà tư vấn chiến lược cho startup">Tư vấn Startup</option>
+                            <option value="Bạn là trợ lý AI cá nhân của tôi, hiểu rõ phong cách và mục tiêu kinh doanh của tôi">Trợ lý cá nhân</option>
+                            <option value="Bạn là chuyên gia phân tích dữ liệu thị trường">Phân tích dữ liệu</option>
+                            <option value="Bạn là lập trình viên fullstack chuyên automation">Lập trình viên</option>
+                            <option value="custom">✏️ Tùy chỉnh...</option>
+                        </select>
+                        <input type="text" id="roleCustom" placeholder="Nhập vai trò tùy chỉnh..." style="display:none;">
+                    </div>
+                    <div class="form-group">
+                        <label>Ngôn ngữ đầu ra</label>
+                        <select id="language">
+                            <option value="Tiếng Việt">🇻🇳 Tiếng Việt</option>
+                            <option value="English">🇺🇸 English</option>
+                            <option value="Cả hai (Tiếng Việt chính, thuật ngữ giữ Tiếng Anh)">Song ngữ Việt-Anh</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ngữ cảnh (Context) <span class="required">*</span></label>
+                    <textarea id="context" placeholder="Mô tả bối cảnh: Bạn đang làm gì? Vấn đề gì? Dữ liệu nào đã có?&#10;&#10;Ví dụ: Tôi đang xây dựng landing page cho sản phẩm mới, target khách hàng SME tại Việt Nam..."></textarea>
+                    <div class="hint">Càng chi tiết càng tốt. Nên từ 2-5 câu.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nhiệm vụ cụ thể (Task) <span class="required">*</span></label>
+                    <textarea id="task" placeholder="AI cần làm gì cụ thể?&#10;&#10;Ví dụ: Viết 5 headline chuyển đổi cao cho hero section, mỗi headline tối đa 10 từ..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phong cách & Giọng điệu</label>
+                        <select id="style">
+                            <option value="">— Chọn phong cách —</option>
+                            <option value="Phong cách thực chiến, trực tiếp, không lý thuyết suông">Thực chiến, trực tiếp</option>
+                            <option value="Phong cách chuyên nghiệp, formal">Chuyên nghiệp, formal</option>
+                            <option value="Phong cách thân thiện, gần gũi, như nói chuyện bạn bè">Thân thiện, gần gũi</option>
+                            <option value="Phong cách sang trọng, premium, tập trung vào giá trị">Sang trọng, premium</option>
+                            <option value="Phong cách sáng tạo, phá cách, gây ấn tượng mạnh">Sáng tạo, phá cách</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Đối tượng (Audience)</label>
+                        <input type="text" id="audience" placeholder="Ví dụ: Nhà khởi nghiệp Việt, 25-40 tuổi">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ràng buộc & Yêu cầu thêm</label>
+                    <textarea id="constraints" placeholder="Các giới hạn hoặc yêu cầu đặc biệt:&#10;- Tối đa 500 từ&#10;- Không dùng thuật ngữ kỹ thuật phức tạp&#10;- Kèm CTA (kêu gọi hành động)&#10;- Dựa trên dữ liệu 2025-2026"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Định dạng đầu ra</label>
+                    <select id="format">
+                        <option value="">— Mặc định (tự do) —</option>
+                        <option value="Trả về dạng danh sách đánh số (numbered list)">Danh sách đánh số</option>
+                        <option value="Trả về dạng bảng Markdown">Bảng Markdown</option>
+                        <option value="Trả về dạng đoạn văn ngắn gọn">Đoạn văn</option>
+                        <option value="Trả về dạng JSON có cấu trúc">JSON</option>
+                        <option value="Trả về dạng step-by-step (bước 1, bước 2...)">Step-by-step</option>
+                        <option value="Trả về dạng code block có syntax highlight">Code block</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ví dụ mẫu (Few-shot — Tùy chọn)</label>
+                    <textarea id="example" placeholder="Nếu có, paste 1 ví dụ về kết quả bạn mong muốn ở đây..."></textarea>
+                    <div class="hint">Cho AI 1 ví dụ sẽ giúp output chính xác hơn 70%.</div>
+                </div>
+
+                <button class="btn-generate" onclick="generatePrompt()">🚀 Tạo Prompt Hoàn hảo</button>
+            </div>
+        </div>
+
+        <!-- OUTPUT -->
+        <div id="outputSection" class="output-section">
+            <div class="output-header">
+                <h3>✅ Prompt đã tạo</h3>
+                <button class="btn-copy" onclick="copyPrompt()">
+                    <span id="copyIcon">📋</span>
+                    <span id="copyText">Sao chép</span>
+                </button>
+            </div>
+            <div id="outputBox" class="output-box"></div>
+        </div>
+    </div>
+
+    <!-- TAB: VÍ DỤ MẪU -->
+    <div id="examples" class="tab-content container">
+        <h2 class="section-title">Ví dụ Prompt thực tế cho Kian_Bot</h2>
+        <p class="section-desc">Click vào ví dụ để tự động điền vào Trình tạo Prompt.</p>
+
+        <div class="examples-grid">
+            <div class="example-card" onclick="loadExample('marketing')">
+                <span class="example-label">Marketing</span>
+                <h4>Nhân 10 ý tưởng content cho Landing Page</h4>
+                <p>Prompt mẫu để Kian_Bot tạo 10 biến thể content cho hero section, dựa trên brand Framer Thực Chiến, tập trung convert cao.</p>
+            </div>
+            <div class="example-card" onclick="loadExample('research')">
+                <span class="example-label">Nghiên cứu</span>
+                <h4>Research xu hướng thị trường 2026</h4>
+                <p>Yêu cầu Kian_Bot tìm kiếm, tóm tắt và phân tích 5 xu hướng digital marketing mới nhất, kèm nguồn.</p>
+            </div>
+            <div class="example-card" onclick="loadExample('automation')">
+                <span class="example-label">Tự động hóa</span>
+                <h4>Lên lịch đăng bài tự động</h4>
+                <p>Giao Kian_Bot viết bài + lấy ảnh từ folder + tự động đăng Facebook hàng ngày lúc 19h.</p>
+            </div>
+            <div class="example-card" onclick="loadExample('analysis')">
+                <span class="example-label">Phân tích</span>
+                <h4>Tóm tắt & phân tích email quan trọng</h4>
+                <p>Yêu cầu Kian_Bot đọc 20 email mới nhất, lọc email quan trọng, tóm tắt nội dung chính và đề xuất hành động.</p>
+            </div>
+            <div class="example-card" onclick="loadExample('code')">
+                <span class="example-label">Lập trình</span>
+                <h4>Tự code nâng cấp bản thân</h4>
+                <p>Prompt để Kian_Bot tự viết code bổ sung tính năng mới, dưới sự chỉ đạo và phê duyệt của bạn.</p>
+            </div>
+            <div class="example-card" onclick="loadExample('delegate')">
+                <span class="example-label">Quản lý</span>
+                <h4>Giao việc cho nhân viên qua Telegram</h4>
+                <p>Yêu cầu Kian_Bot soạn tin nhắn giao việc rõ ràng, có deadline, gửi qua Telegram cho từng nhân viên.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (BẮT BUỘC theo Guideline) -->
+    <footer>
+        <div class="container">
+            <p>Created by <a href="https://kiantr.com" target="_blank" rel="noopener">Kian Tran</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // TAB SWITCHING
+        // ============================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============================================
+        // ROLE SELECT CUSTOM
+        // ============================================
+        document.getElementById('role').addEventListener('change', function() {
+            const custom = document.getElementById('roleCustom');
+            custom.style.display = this.value === 'custom' ? 'block' : 'none';
+            if (this.value === 'custom') custom.focus();
+        });
+
+        // ============================================
+        // GENERATE PROMPT
+        // ============================================
+        function generatePrompt() {
+            const roleSelect = document.getElementById('role');
+            const roleCustom = document.getElementById('roleCustom');
+            const role = roleSelect.value === 'custom' ? roleCustom.value : roleSelect.value;
+            const context = document.getElementById('context').value.trim();
+            const task = document.getElementById('task').value.trim();
+            const style = document.getElementById('style').value;
+            const audience = document.getElementById('audience').value.trim();
+            const constraints = document.getElementById('constraints').value.trim();
+            const format = document.getElementById('format').value;
+            const example = document.getElementById('example').value.trim();
+            const language = document.getElementById('language').value;
+
+            if (!context || !task) {
+                alert('⚠️ Vui lòng điền Ngữ cảnh và Nhiệm vụ (ít nhất 2 trường bắt buộc).');
+                return;
+            }
+
+            let prompt = '';
+
+            // Role
+            if (role) {
+                prompt += `## Vai trò\n${role}.\n\n`;
+            }
+
+            // Context
+            prompt += `## Ngữ cảnh\n${context}\n\n`;
+
+            // Task
+            prompt += `## Nhiệm vụ\n${task}\n\n`;
+
+            // Style & Tone
+            if (style) {
+                prompt += `## Phong cách & Giọng điệu\n${style}.\n\n`;
+            }
+
+            // Audience
+            if (audience) {
+                prompt += `## Đối tượng mục tiêu\n${audience}.\n\n`;
+            }
+
+            // Constraints
+            if (constraints) {
+                prompt += `## Ràng buộc\n${constraints}\n\n`;
+            }
+
+            // Format
+            if (format) {
+                prompt += `## Định dạng đầu ra\n${format}.\n\n`;
+            }
+
+            // Language
+            prompt += `## Ngôn ngữ\nTrả lời bằng ${language}.\n\n`;
+
+            // Example
+            if (example) {
+                prompt += `## Ví dụ mẫu (tham khảo)\n${example}\n\n`;
+            }
+
+            prompt += `---\nHãy suy nghĩ từng bước (step-by-step) trước khi trả lời. Đảm bảo output chất lượng cao và có thể sử dụng ngay.`;
+
+            // Show output
+            document.getElementById('outputBox').textContent = prompt;
+            const outputSection = document.getElementById('outputSection');
+            outputSection.classList.add('visible');
+            outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================
+        // COPY TO CLIPBOARD
+        // ============================================
+        function copyPrompt() {
+            const text = document.getElementById('outputBox').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.btn-copy');
+                const icon = document.getElementById('copyIcon');
+                const label = document.getElementById('copyText');
+                btn.classList.add('copied');
+                icon.textContent = '✅';
+                label.textContent = 'Đã sao chép!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    icon.textContent = '📋';
+                    label.textContent = 'Sao chép';
+                }, 2000);
+            });
+        }
+
+        // ============================================
+        // LOAD EXAMPLES
+        // ============================================
+        const examples = {
+            marketing: {
+                role: 'Bạn là copywriter chuyên viết content chuyển đổi cao',
+                context: 'Tôi đang xây dựng landing page cho dịch vụ "Framer Thực Chiến" — dạy marketer tự build landing page bằng Framer. Target: khởi nghiệp trẻ Việt Nam, 25-35 tuổi, muốn tự làm không phụ thuộc dev.',
+                task: 'Nhân 10 ý tưởng headline cho hero section, mỗi headline tối đa 12 từ, tập trung vào lợi ích "tự build" và "tiết kiệm thời gian". Kèm 1 dòng mô tả phụ (subheading) cho mỗi headline.',
+                style: 'Phong cách thực chiến, trực tiếp, không lý thuyết suông',
+                audience: 'Nhà khởi nghiệp Việt Nam, 25-35 tuổi, biết marketing nhưng không biết code',
+                constraints: '- Mỗi headline tối đa 12 từ\n- Không dùng tiếng Anh (trừ "Framer")\n- Kèm CTA ngắn gọn\n- Phải tạo cảm giác khẩn cấp hoặc FOMO',
+                format: 'Trả về dạng bảng Markdown',
+                example: ''
+            },
+            research: {
+                role: 'Bạn là chuyên gia phân tích dữ liệu thị trường',
+                context: 'Tôi là nhà khởi nghiệp digital marketing tại Việt Nam. Tôi cần cập nhật xu hướng mới nhất để điều chỉnh chiến lược content và landing page 2026.',
+                task: 'Tìm và phân tích 5 xu hướng digital marketing nổi bật nhất 2026 tại thị trường Đông Nam Á. Mỗi xu hướng cần: Tên xu hướng, Mô tả ngắn, Cách áp dụng cho startup nhỏ, Rủi ro cần lưu ý.',
+                style: 'Phong cách chuyên nghiệp, formal',
+                audience: 'Founder startup nhỏ, ngân sách marketing giới hạn',
+                constraints: '- Chỉ dùng dữ liệu từ 2025-2026\n- Nếu không có case study thực tế, ghi rõ "Kịch bản tiềm năng"\n- Kèm nguồn tham khảo nếu có',
+                format: 'Trả về dạng danh sách đánh số (numbered list)',
+                example: ''
+            },
+            automation: {
+                role: 'Bạn là trợ lý AI cá nhân của tôi, hiểu rõ phong cách và mục tiêu kinh doanh của tôi',
+                context: 'Tôi có folder ~/FramerImages chứa khoảng 30 ảnh marketing. Tôi muốn đăng bài Facebook trang cá nhân hàng ngày vào lúc 19:00 về chủ đề marketing/khởi nghiệp.',
+                task: 'Mỗi ngày lúc 19:00:\n1. Tạo 1 bài viết Facebook ngắn (150-200 từ) về chủ đề marketing hoặc khởi nghiệp\n2. Chọn ngẫu nhiên 1 ảnh từ folder ~/FramerImages\n3. Đăng bài kèm ảnh lên Facebook\n4. Gửi xác nhận cho tôi qua Telegram sau khi đăng xong',
+                style: 'Phong cách thân thiện, gần gũi, như nói chuyện bạn bè',
+                audience: 'Cộng đồng marketer và khởi nghiệp Việt Nam trên Facebook',
+                constraints: '- Bài viết 150-200 từ\n- Luôn kèm hashtag #MarketingVN #KhoiNghiep\n- Không lặp lại chủ đề trong 7 ngày\n- Ảnh phải khác nhau mỗi ngày',
+                format: '',
+                example: ''
+            },
+            analysis: {
+                role: 'Bạn là trợ lý AI cá nhân của tôi, hiểu rõ phong cách và mục tiêu kinh doanh của tôi',
+                context: 'Tôi nhận rất nhiều email mỗi ngày (50+). Phần lớn là spam hoặc newsletter không quan trọng. Tôi cần lọc nhanh để tập trung vào email quan trọng từ đối tác, khách hàng, hoặc liên quan đến dự án đang chạy.',
+                task: 'Đọc 20 email mới nhất trong hộp thư của tôi. Phân loại thành 3 nhóm:\n1. ⚡ Quan trọng (cần trả lời trong 24h)\n2. 📌 Tham khảo (đọc khi rảnh)\n3. 🗑️ Bỏ qua (spam/quảng cáo)\n\nVới nhóm Quan trọng: Tóm tắt nội dung chính + đề xuất hành động cụ thể.',
+                style: 'Phong cách chuyên nghiệp, formal',
+                audience: '',
+                constraints: '- Mỗi email tóm tắt tối đa 2 câu\n- Đề xuất hành động phải cụ thể (reply gì, gọi ai, deadline nào)\n- Gửi báo cáo qua Telegram mỗi sáng 8h',
+                format: 'Trả về dạng danh sách đánh số (numbered list)',
+                example: ''
+            },
+            code: {
+                role: 'Bạn là lập trình viên fullstack chuyên automation',
+                context: 'Kian_Bot hiện đang chạy trên MacBook Air M2 (local). Tôi muốn bot có thể tự nâng cấp bản thân (self-coding) bằng cách viết thêm skill/module mới, NHƯNG phải dưới sự chỉ đạo và phê duyệt của tôi trước khi triển khai.',
+                task: 'Viết 1 module Python mới cho Kian_Bot với chức năng:\n1. Tự động scrape tin tức từ 3 website marketing Việt (VD: brandsvietnam.com, marketingai.vn)\n2. Tóm tắt 5 tin nóng nhất trong ngày\n3. Gửi bản tóm tắt qua Telegram cho tôi lúc 7h sáng\n\nSau khi viết xong code, DỪNG LẠI và trình bày cho tôi review trước khi chạy.',
+                style: 'Phong cách thực chiến, trực tiếp, không lý thuyết suông',
+                audience: '',
+                constraints: '- Dùng Python 3.10+\n- Dùng thư viện: requests, beautifulsoup4, python-telegram-bot\n- Code phải có comment tiếng Việt\n- KHÔNG tự chạy khi chưa được tôi phê duyệt\n- Viết unit test cơ bản',
+                format: 'Trả về dạng code block có syntax highlight',
+                example: ''
+            },
+            delegate: {
+                role: 'Bạn là trợ lý AI cá nhân của tôi, hiểu rõ phong cách và mục tiêu kinh doanh của tôi',
+                context: 'Tôi có team 3 người: An (content), Bình (design), Chi (ads). Tôi cần giao việc rõ ràng cho tuần tới để chạy campaign landing page mới cho sản phẩm "Framer Pro Course".',
+                task: 'Soạn 3 tin nhắn Telegram giao việc cho từng người:\n- An: Viết 5 bài content cho Facebook + 3 email nurture\n- Bình: Thiết kế 3 banner quảng cáo + 1 visual cho landing page hero\n- Chi: Setup Facebook Ads campaign, budget 5 triệu/tuần, target 25-35 tuổi marketer\n\nMỗi tin nhắn phải có: Nhiệm vụ, Deadline cụ thể, Tài liệu tham khảo (nếu có), Câu hỏi cần confirm.',
+                style: 'Phong cách thân thiện, gần gũi, như nói chuyện bạn bè',
+                audience: 'Nhân viên trong team marketing',
+                constraints: '- Deadline: Thứ 6 tuần này\n- Tin nhắn ngắn gọn, dễ hiểu\n- Kèm checklist để nhân viên tick done\n- Giọng điệu thân thiện nhưng rõ ràng',
+                format: 'Trả về dạng step-by-step (bước 1, bước 2...)',
+                example: ''
+            }
+        };
+
+        function loadExample(key) {
+            const ex = examples[key];
+            if (!ex) return;
+
+            // Switch to build tab
+            switchTabDirect('build');
+
+            // Fill form
+            const roleSelect = document.getElementById('role');
+            const roleCustom = document.getElementById('roleCustom');
+            const matchOption = Array.from(roleSelect.options).find(o => o.value === ex.role);
+            if (matchOption) {
+                roleSelect.value = ex.role;
+                roleCustom.style.display = 'none';
+            } else {
+                roleSelect.value = 'custom';
+                roleCustom.style.display = 'block';
+                roleCustom.value = ex.role;
+            }
+
+            document.getElementById('context').value = ex.context;
+            document.getElementById('task').value = ex.task;
+
+            if (ex.style) {
+                const styleSelect = document.getElementById('style');
+                const matchStyle = Array.from(styleSelect.options).find(o => o.value === ex.style);
+                if (matchStyle) styleSelect.value = ex.style;
+            }
+
+            document.getElementById('audience').value = ex.audience || '';
+            document.getElementById('constraints').value = ex.constraints || '';
+
+            if (ex.format) {
+                const fmtSelect = document.getElementById('format');
+                const matchFmt = Array.from(fmtSelect.options).find(o => o.value === ex.format);
+                if (matchFmt) fmtSelect.value = ex.format;
+            }
+
+            document.getElementById('example').value = ex.example || '';
+
+            // Scroll to builder
+            document.querySelector('.builder').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function switchTabDirect(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            // Find matching button
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                if (b.textContent.includes(tabId === 'learn' ? 'Học' : tabId === 'build' ? 'Tạo' : 'Ví dụ')) {
+                    b.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
